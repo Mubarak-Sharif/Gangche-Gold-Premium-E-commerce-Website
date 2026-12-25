@@ -32,7 +32,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="relative overflow-hidden" style={{ borderRadius: 24, border: "1px solid #3a3220", aspectRatio: "1/1" }}>
-            <Image src="/images/gangche-group.jpg" alt="Gangche Gold Tumburuk pouches aur Shilajit boxes marble par" fill priority sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+            <Image src="/images/shilajit-tins-box.jpg" alt="Gangche Gold Shilajit box gold tins ke saath" fill priority sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
           </div>
         </div>
       </section>
