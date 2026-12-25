@@ -32,7 +32,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="relative overflow-hidden" style={{ borderRadius: 24, border: "1px solid #3a3220", aspectRatio: "1/1" }}>
-            <Image src="/images/gangche-gold-hero.jpg" alt="Gangche Gold Tumburuk aur Shilajit, Gilgit Baltistan ke pahar" fill priority sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+            <Image src="/images/gangche-group.jpg" alt="Gangche Gold Tumburuk pouches aur Shilajit boxes marble par" fill priority sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
           </div>
         </div>
       </section>
@@ -69,7 +69,7 @@ export default function HomePage() {
       <section className="mt-16" style={{ background: "#101010", color: "#f7f3e9" }}>
         <div className="wrap grid lg:grid-cols-2 gap-10 items-center py-14">
           <div className="relative overflow-hidden order-2 lg:order-1" style={{ borderRadius: 24, aspectRatio: "1/1" }}>
-            <Image src="/images/tumburuk-herbal-sip.jpg" alt="Gangche Herbal Sip Tumburuk packs" fill sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+            <Image src="/images/tumburuk-pouch-marble.jpg" alt="Gangche Herbal Sip Tumburuk pouch marble background par" fill sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
           </div>
           <div className="order-1 lg:order-2">
             <p className="eyebrow" style={{ color: "#d5a735" }}>Our Origin</p>

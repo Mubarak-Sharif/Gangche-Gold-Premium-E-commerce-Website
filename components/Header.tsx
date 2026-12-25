@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "./CartContext";
+import Logo from "./Logo";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -19,7 +20,7 @@ export default function Header() {
     <header className="sticky top-0 z-50" style={{ background: "#101010", color: "#f7f3e9" }}>
       <div className="wrap flex items-center justify-between py-3 gap-3">
         <Link href="/" className="flex items-center gap-2" aria-label="Gangche Gold home">
-          <span aria-hidden style={{ color: "#d5a735", fontSize: 26, lineHeight: 1 }}>▲</span>
+          <Logo size={46} />
           <span>
             <span className="serif block" style={{ fontSize: "clamp(17px, 5vw, 22px)", fontWeight: 800, letterSpacing: ".04em", color: "#d5a735", whiteSpace: "nowrap" }}>GANGCHE GOLD</span>
             <span className="hidden sm:block text-[11px]" style={{ color: "#cfc7ae", letterSpacing: ".14em" }}>FROM THE MOUNTAINS OF GILGIT BALTISTAN</span>

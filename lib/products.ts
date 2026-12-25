@@ -8,6 +8,7 @@ export type Product = {
   longDescription: string[];
   image: string;
   imageAlt: string;
+  gallery: string[];
   variants: Variant[];
   specs: { label: string; value: string }[];
   usage: string[];
@@ -31,8 +32,9 @@ export const PRODUCTS: Product[] = [
       "Gangche Gold Himalayan Shilajit Gilgit Baltistan ki buland pahari wadiyon ki pehchan hai. Har pack premium black and gold presentation mein aata hai taake aap tak product mehfooz aur saaf suthra pohanchay.",
       "Hum koi jhooti certification, lab report ya medical dawa nahi karte. Jo hai, wohi likha hai: paharon se aaya hua traditional product, saaf packing aur transparent price ke saath.",
     ],
-    image: "/images/gangche-gold-hero.jpg",
-    imageAlt: "Gangche Gold Himalayan Shilajit black and gold packs Gilgit Baltistan mountains ke saath",
+    image: "/images/shilajit-box-marble.jpg",
+    imageAlt: "Gangche Gold Himalayan Shilajit black and gold box haath mein, marble background",
+    gallery: ["/images/shilajit-box-marble.jpg", "/images/shilajit-tins-box.jpg", "/images/shilajit-tins-marble.jpg", "/images/gangche-group.jpg"],
     variants: [
       { label: "10g", grams: 10, price: 1300 },
       { label: "20g", grams: 20, price: 2500 },
@@ -68,8 +70,9 @@ export const PRODUCTS: Product[] = [
       "Tumburuk Gilgit Baltistan ke paharon mein payi janay wali traditional herbal booti hai, jise wahan ke log arsay se garam sip ke tor par istemal karte aaye hain.",
       "Gangche Gold Tumburuk premium kraft packing mein aata hai taake khushbu aur tazgi barqarar rahe. Koi artificial rang ya khushbu shamil nahi ki gayi.",
     ],
-    image: "/images/tumburuk-herbal-sip.jpg",
-    imageAlt: "Gangche Herbal Sip Tumburuk kraft packs Gilgit Baltistan mountains ke saath",
+    image: "/images/tumburuk-pouch-marble.jpg",
+    imageAlt: "Gangche Herbal Sip Tumburuk kraft pouch, marble background, Best Before Sep 2028",
+    gallery: ["/images/tumburuk-pouch-marble.jpg", "/images/gangche-group.jpg"],
     variants: [
       { label: "10g", grams: 10, price: 1200 },
       { label: "20g", grams: 20, price: 2400 },
@@ -81,13 +84,15 @@ export const PRODUCTS: Product[] = [
       { label: "Product", value: "Tumburuk Herbal Sip" },
       { label: "Origin", value: "Gilgit Baltistan, Pakistan" },
       { label: "Packing", value: "Premium kraft pouch" },
+      { label: "Botanical name", value: "Thymus linearis (pack par likha hai)" },
+      { label: "Best Before", value: "Sep 2028 (50g pack)" },
       { label: "Sizes", value: "10g, 20g, 30g, 40g, 50g" },
       { label: "Delivery", value: "All Pakistan, Cash on Delivery available" },
     ],
     usage: [
-      "Pack par di gayi hidayat ko follow karein.",
-      "Aam tor par garam pani mein kuch dair bhigo kar herbal sip ki tarah piya jata hai.",
-      "Kisi bhi medical condition ki surat mein istemal se pehle apne doctor se mashwara karein.",
+      "1 teaspoon dried Tumburuk garam pani mein dhak kar 2-5 minute bhigoyein.",
+      "Chhan kar piyein, chahein to shehed ya lemon mila lein.",
+      "Pregnant ya breast feeding ki surat mein peene se pehle doctor se mashwara karein, ye pack par bhi likha hai.",
     ],
     storage: "Thandi aur khushk jagah par rakhein, pack ko achi tarah seal karke rakhein taake khushbu barqarar rahe.",
     seoTitle: "Tumburuk Herbal Sip Price in Pakistan | Gangche Gold",

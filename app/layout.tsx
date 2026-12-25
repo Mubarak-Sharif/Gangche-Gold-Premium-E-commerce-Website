@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "Gangche Gold",
     title: "Gangche Gold | From the Mountains of Gilgit Baltistan",
     description: "Himalayan Shilajit aur Tumburuk Herbal Sip, Cash on Delivery all Pakistan.",
-    images: [{ url: "/images/gangche-gold-hero.jpg", alt: "Gangche Gold Shilajit and Tumburuk" }],
+    images: [{ url: "/images/gangche-group.jpg", alt: "Gangche Gold Shilajit and Tumburuk" }],
   },
   robots: { index: true, follow: true },
 };
@@ -28,7 +28,7 @@ const orgSchema = {
   name: "Gangche Gold",
   slogan: SITE.tagline,
   url: SITE.url,
-  logo: `${SITE.url}/images/gangche-gold-hero.jpg`,
+  logo: `${SITE.url}/images/gangche-group.jpg`,
   contactPoint: { "@type": "ContactPoint", telephone: "+923405169129", contactType: "sales", areaServed: "PK" },
 };
 

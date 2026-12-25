@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { SITE, waLink } from "@/lib/config";
+import Logo from "./Logo";
 
 export default function Footer() {
   return (
-    <footer style={{ background: "#101010", color: "#e9e2cf" }} className="mt-16">
+    <footer style={{ background: "#101010", color: "#e9e2cf" }} className="mt-8">
       <div className="wrap py-12 grid gap-10 md:grid-cols-4">
         <div>
-          <p className="serif" style={{ color: "#d5a735", fontSize: 24, fontWeight: 800 }}>GANGCHE GOLD</p>
+          <div className="flex items-center gap-3"><Logo size={52} /><p className="serif" style={{ color: "#d5a735", fontSize: 24, fontWeight: 800 }}>GANGCHE GOLD</p></div>
           <p className="text-sm leading-relaxed" style={{ color: "#bdb49a" }}>
             From the Mountains of Gilgit Baltistan. Sirf do products, Shilajit aur Tumburuk, transparent prices aur saaf packing ke saath.
           </p>

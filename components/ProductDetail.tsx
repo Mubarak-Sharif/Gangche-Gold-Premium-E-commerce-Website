@@ -13,6 +13,7 @@ export default function ProductDetail({ product }: { product: Product }) {
   const [price, setPrice] = useState(variant.price);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const [activeImage, setActiveImage] = useState(product.gallery?.[0] || product.image);
 
   useEffect(() => {
     setPrice(priceFor(product.slug, variant.label, variant.price));
@@ -26,10 +27,23 @@ export default function ProductDetail({ product }: { product: Product }) {
 
   return (
     <div className="grid gap-10 lg:grid-cols-2">
-      <div className="card" style={{ background: "#101010" }}>
-        <div className="relative" style={{ aspectRatio: "1/1" }}>
-          <Image src={product.image} alt={product.imageAlt} fill priority sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+      <div>
+        <div className="card" style={{ background: "#f7f3e9" }}>
+          <div className="relative" style={{ aspectRatio: "4/5" }}>
+            <Image src={activeImage} alt={product.imageAlt} fill priority sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+          </div>
         </div>
+        {product.gallery && product.gallery.length > 1 && (
+          <div className="flex gap-3 mt-3">
+            {product.gallery.map((src, i) => (
+              <button key={src} onClick={() => setActiveImage(src)} aria-label={`Product photo ${i + 1}`}
+                className="relative overflow-hidden shrink-0"
+                style={{ width: 76, height: 76, borderRadius: 14, border: activeImage === src ? "3px solid #d5a735" : "1px solid #e8e0cb", padding: 0, cursor: "pointer", background: "#fff" }}>
+                <Image src={src} alt="" fill sizes="76px" style={{ objectFit: "cover" }} />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <div>
         <p className="eyebrow">{product.tagline} · Gilgit Baltistan</p>
