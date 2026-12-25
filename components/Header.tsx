@@ -16,15 +16,12 @@ export default function Header() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50" style={{ background: "rgba(16,16,16,.97)", color: "#f7f3e9" }}>
-      <div className="text-center text-xs sm:text-sm py-2 px-3" style={{ background: "#d5a735", color: "#101010", fontWeight: 700 }}>
-        Cash on Delivery all Pakistan · Order on WhatsApp 0340 5169129
-      </div>
+    <header className="sticky top-0 z-50" style={{ background: "#101010", color: "#f7f3e9" }}>
       <div className="wrap flex items-center justify-between py-3 gap-3">
         <Link href="/" className="flex items-center gap-2" aria-label="Gangche Gold home">
           <span aria-hidden style={{ color: "#d5a735", fontSize: 26, lineHeight: 1 }}>▲</span>
           <span>
-            <span className="serif block" style={{ fontSize: 22, fontWeight: 800, letterSpacing: ".04em", color: "#d5a735" }}>GANGCHE GOLD</span>
+            <span className="serif block" style={{ fontSize: "clamp(17px, 5vw, 22px)", fontWeight: 800, letterSpacing: ".04em", color: "#d5a735", whiteSpace: "nowrap" }}>GANGCHE GOLD</span>
             <span className="hidden sm:block text-[11px]" style={{ color: "#cfc7ae", letterSpacing: ".14em" }}>FROM THE MOUNTAINS OF GILGIT BALTISTAN</span>
           </span>
         </Link>

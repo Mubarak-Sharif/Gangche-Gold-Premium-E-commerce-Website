@@ -43,6 +43,7 @@ export default function Footer() {
       <div className="wrap pb-8 text-xs flex flex-wrap gap-2 justify-between" style={{ color: "#8f876e" }}>
         <span>© {new Date().getFullYear()} Gangche Gold. All rights reserved.</span>
         <span>Delivery all Pakistan · Cash on Delivery</span>
+        <span>Made by Mubarak Sharif ❤️</span>
       </div>
     </footer>
   );
