@@ -29,7 +29,7 @@ export default function ProductDetail({ product }: { product: Product }) {
     <div className="grid gap-10 lg:grid-cols-2">
       <div>
         <div className="card" style={{ background: "#f7f3e9" }}>
-          <div className="relative" style={{ aspectRatio: "4/5" }}>
+          <div className="relative" style={{ aspectRatio: "1/1" }}>
             <Image src={activeImage} alt={product.imageAlt} fill priority sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
           </div>
         </div>

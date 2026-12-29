@@ -31,7 +31,7 @@ export default function HomePage() {
               <span>✓ WhatsApp Order</span>
             </div>
           </div>
-          <div className="relative overflow-hidden" style={{ borderRadius: 24, border: "1px solid #3a3220", aspectRatio: "1/1" }}>
+          <div className="relative overflow-hidden" style={{ borderRadius: 24, border: "1px solid #3a3220", aspectRatio: "3/2" }}>
             <Image src="/images/gangche-hero.jpg" alt="Gangche Gold Shilajit box, jar aur Tumburuk pouch paharon ke saamne" fill priority sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
           </div>
         </div>
