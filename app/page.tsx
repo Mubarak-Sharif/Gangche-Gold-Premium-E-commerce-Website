@@ -32,7 +32,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="relative overflow-hidden" style={{ borderRadius: 24, border: "1px solid #3a3220", aspectRatio: "1/1" }}>
-            <Image src="/images/shilajit-tins-box.jpg" alt="Gangche Gold Shilajit box gold tins ke saath" fill priority sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+            <Image src="/images/gangche-hero.jpg" alt="Gangche Gold Shilajit box, jar aur Tumburuk pouch paharon ke saamne" fill priority sizes="(max-width:1024px) 100vw, 50vw" style={{ objectFit: "cover" }} />
           </div>
         </div>
       </section>
@@ -105,6 +105,56 @@ export default function HomePage() {
           </p>
           <Link href="/products/tumburuk-herbal-sip" className="btn btn-dark mt-5">Tumburuk Order Karein</Link>
         </div>
+      </section>
+
+      {/* How to Use */}
+      <section className="wrap pb-14">
+        <p className="eyebrow text-center">How to Use</p>
+        <h2 className="text-4xl sm:text-5xl font-extrabold text-center mt-2">Istemaal Ka Sahi Tareeqa</h2>
+        <div className="gold-line mx-auto my-5" />
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="card overflow-hidden">
+            <div style={{ position: "relative", aspectRatio: "3 / 2" }}>
+              <Image src="/images/how-to-use-shilajit.jpg" alt="How to Use Shilajit, chaar steps ke saath" fill sizes="(max-width:768px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+            </div>
+            <div className="p-7">
+              <p className="eyebrow">How to Use Shilajit</p>
+              <h3 className="text-2xl font-bold mt-2">Small Dose. Big Difference.</h3>
+              <ol className="mt-4 flex flex-col gap-2 leading-relaxed" style={{ color: "#44403a", paddingLeft: 20 }}>
+                <li>Matar ke daane jitni chhoti miqdar lein, zyada lene ki zaroorat nahi.</li>
+                <li>Garam paani ya garam doodh mein gholein.</li>
+                <li>Achi tarah mix karein aur aaram se piyen.</li>
+                <li>Din mein sirf ek dafa, rozana ek hi waqt par lein.</li>
+              </ol>
+              <p className="mt-4 leading-relaxed" style={{ color: "#44403a" }}>
+                <strong>Hamari tajweez:</strong> doodh ke saath taste zyada behtar aur naram lagta hai, paani ke saath bhi bilkul theek hai. Raat ko khane ke baad, sone se pehle lena routine ke liye sab se asaan waqt hai. Lene ke baad foran thanda paani peene se parhez karein, garam mashroob hi kafi hai.
+              </p>
+              <Link href="/products/himalayan-shilajit" className="btn btn-dark mt-5">Shilajit Order Karein</Link>
+            </div>
+          </div>
+          <div className="card overflow-hidden">
+            <div style={{ position: "relative", aspectRatio: "3 / 2" }}>
+              <Image src="/images/how-to-use-tumburuk.jpg" alt="How to Use Tumburuk, chaar steps ke saath" fill sizes="(max-width:768px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+            </div>
+            <div className="p-7">
+              <p className="eyebrow">How to Use Tumburuk</p>
+              <h3 className="text-2xl font-bold mt-2">Garam Herbal Sip, Sahi Tareeqay Se</h3>
+              <ol className="mt-4 flex flex-col gap-2 leading-relaxed" style={{ color: "#44403a", paddingLeft: 20 }}>
+                <li>Ek cup garam paani mein 1 chai ka chamach khushk Tumburuk daalein.</li>
+                <li>Dhak kar 2 se 5 minute rehne dein.</li>
+                <li>Chaan lein, chahein to shehad ya lemon mila lein.</li>
+                <li>Garam garam aaram se piyen.</li>
+              </ol>
+              <p className="mt-4 leading-relaxed" style={{ color: "#44403a" }}>
+                <strong>Hamari tajweez:</strong> raat ko sone se pehle garam sip routine ke liye sab se behtar lagti hai. Zyada dair bhigo kar na rakhein, warna taste karwa ho jata hai. Din mein 1 se 2 cup kafi hain.
+              </p>
+              <Link href="/products/tumburuk-herbal-sip" className="btn btn-dark mt-5">Tumburuk Order Karein</Link>
+            </div>
+          </div>
+        </div>
+        <p className="text-center mt-6" style={{ color: "#6b655a" }}>
+          Ye traditional herbal products hain, dawa nahi. Agar aap pregnant hain, baby ko doodh pila rahi hain ya koi dawa le rahe hain, to istemaal se pehle doctor se mashwara karein.
+        </p>
       </section>
 
       {/* FAQ */}
