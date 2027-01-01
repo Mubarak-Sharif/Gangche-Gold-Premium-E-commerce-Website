@@ -1,8 +1,13 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SITE, waLink } from "@/lib/config";
 import Logo from "./Logo";
 
 export default function Footer() {
+  const [year, setYear] = useState(2027);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   return (
     <footer style={{ background: "#101010", color: "#e9e2cf" }} className="mt-8">
       <div className="wrap py-12 grid gap-10 md:grid-cols-4">
@@ -42,7 +47,7 @@ export default function Footer() {
         </nav>
       </div>
       <div className="wrap pb-8 text-xs flex flex-wrap gap-2 justify-between" style={{ color: "#8f876e" }}>
-        <span>© {new Date().getFullYear()} Gangche Gold. All rights reserved.</span>
+        <span>© {year} Gangche Gold. All rights reserved.</span>
         <span>Delivery all Pakistan · Cash on Delivery</span>
         <span>Made by Mubarak Sharif ❤️</span>
       </div>
