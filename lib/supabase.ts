@@ -1,8 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-// Phase 2 ke liye tayyar hai. Jab Netlify mein NEXT_PUBLIC_SUPABASE_URL aur
-// NEXT_PUBLIC_SUPABASE_ANON_KEY add hongi, ye client active ho jayega.
-// Tab tak website local product config aur browser orders par chalti hai.
+// Guest orders aur admin login ke liye Supabase client.
+// Sirf anon/publishable key use hoti hai, service role key kabhi frontend mein nahi.
+// Env na ho to null milta hai aur checkout WhatsApp fallback par chala jata hai.
 let client: SupabaseClient | null = null;
 
 export function getSupabase(): SupabaseClient | null {

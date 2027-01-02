@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useCart } from "@/components/CartContext";
 import { formatPkr } from "@/lib/config";
 import { getCoupons, getSettings, newOrderId, saveOrder, type Order } from "@/lib/store";
+import { getSupabase } from "@/lib/supabase";
 
 const PROVINCES = ["Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan", "Gilgit Baltistan", "Azad Kashmir", "Islamabad Capital Territory"];
 
@@ -29,7 +30,7 @@ export default function CheckoutPage() {
     setCouponMsg(`Coupon lag gaya, ${coupon.percent}% discount (${formatPkr(d)}).`);
   };
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const get = (k: string) => String(fd.get(k) || "").trim();
@@ -45,17 +46,41 @@ export default function CheckoutPage() {
     if (items.length === 0) return setError("Cart khaali hai, pehle product add karein.");
     setError("");
     setPlacing(true);
+    // Pehle Supabase mein guest order save karne ki koshish hoti hai (bina login).
+    // Prices database se aati hain. Agar env na ho ya RPC fail ho jaye to order
+    // local save + WhatsApp confirmation se phir bhi mukammal hota hai, order zaya nahi hota.
+    let dbOrderCode: string | null = null;
+    let dbTotal: number | null = null;
+    try {
+      const supabase = getSupabase();
+      if (supabase) {
+        const notes = [customer.notes, discount > 0 ? `Coupon ${couponCode.trim().toUpperCase()} discount Rs ${discount}` : ""]
+          .filter(Boolean).join(" | ") || null;
+        const { data, error: rpcError } = await supabase.rpc("place_order", {
+          p_customer_name: customer.name,
+          p_phone: customer.phone,
+          p_address: customer.address,
+          p_city: customer.city,
+          p_province: customer.province,
+          p_postal_code: customer.postal || null,
+          p_notes: notes,
+          p_items: items.map((i) => ({ slug: i.slug, variant_label: i.variant, quantity: i.qty })),
+        });
+        const row = Array.isArray(data) ? data[0] : data;
+        if (!rpcError && row?.order_code) { dbOrderCode = row.order_code; dbTotal = row.total_pkr; }
+      }
+    } catch { /* WhatsApp fallback neeche hai */ }
     const order: Order = {
-      id: newOrderId(),
+      id: dbOrderCode || newOrderId(),
       createdAt: new Date().toISOString(),
       customer,
       items: items.map((i) => ({ slug: i.slug, name: i.name, variant: i.variant, price: i.price, qty: i.qty })),
-      subtotal, shipping, discount, total,
+      subtotal, shipping, discount, total: dbTotal !== null ? dbTotal - discount + (shipping ?? 0) : total,
       payment: "COD", paymentStatus: "pending", status: "pending",
     };
     saveOrder(order);
     clear();
-    router.push(`/order-confirmation?id=${order.id}`);
+    router.push(`/order-confirmation?id=${order.id}${dbOrderCode ? "&saved=1" : ""}`);
   };
 
   if (items.length === 0) {

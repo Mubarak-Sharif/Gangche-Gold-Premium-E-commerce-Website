@@ -8,7 +8,6 @@ export const SITE = {
   // Admin panel se shipping fee set karne par checkout mein add ho jayegi.
   // Jab tak null hai, website par "delivery charges WhatsApp par confirm honge" likha aayega.
   shippingFeePkr: null as number | null,
-  adminPasscode: process.env.NEXT_PUBLIC_ADMIN_PASSCODE || "gangche-admin",
 };
 
 export function waLink(message: string) {

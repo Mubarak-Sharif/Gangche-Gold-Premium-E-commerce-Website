@@ -21,7 +21,7 @@ Sirf do products: **Himalayan Shilajit** aur **Tumburuk Herbal Sip**.
 
 <br>
 
-[Products](#products) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [Tech Stack](#tech-stack) &nbsp;|&nbsp; [Prices](#prices-official) &nbsp;|&nbsp; [Local Run](#local-run) &nbsp;|&nbsp; [Deploy](#deploy-github--netlify) &nbsp;|&nbsp; [Domain](#domain-connect-karna-baad-mein) &nbsp;|&nbsp; [Phase 2](#phase-2-supabase) &nbsp;|&nbsp; [Author](#author)
+[Products](#products) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [Tech Stack](#tech-stack) &nbsp;|&nbsp; [Prices](#prices-official) &nbsp;|&nbsp; [Local Run](#local-run) &nbsp;|&nbsp; [Deploy](#deploy-github--netlify) &nbsp;|&nbsp; [Domain](#domain-connect-karna-baad-mein) &nbsp;|&nbsp; [Supabase](#supabase-guest-orders) &nbsp;|&nbsp; [Author](#author)
 
 </div>
 
@@ -90,11 +90,11 @@ Home · Shop · Shilajit · Tumburuk · About Us · Our Origin · Contact · FAQ
   </tr>
   <tr>
     <td><b>Admin</b></td>
-    <td>Protected admin dashboard (<code>/admin</code>), passcode environment variable se set hota hai</td>
+    <td>Protected admin dashboard (<code>/admin</code>), Supabase email/password login se khulta hai</td>
   </tr>
   <tr>
     <td><b>Database</b></td>
-    <td>Supabase / PostgreSQL schema tayyar (<code>supabase/schema.sql</code>) Phase 2 ke liye</td>
+    <td>Supabase / PostgreSQL guest orders (<code>supabase/schema.sql</code> + <code>supabase/guest-order.sql</code>)</td>
   </tr>
   <tr>
     <td><b>Deployment</b></td>
@@ -164,11 +164,11 @@ Naya deploy ya dobara setup karna ho to:
 3. Build command `npm run build`, publish directory `.next` (`netlify.toml` mein pehle se hai)
 4. Netlify **Site settings > Environment variables** mein add karein:
    - `NEXT_PUBLIC_SITE_URL` = `https://gangchegold.netlify.app` (domain ke baad apna domain)
-   - `NEXT_PUBLIC_ADMIN_PASSCODE` = apna mazboot admin passcode
+   - `NEXT_PUBLIC_SUPABASE_URL` aur `NEXT_PUBLIC_SUPABASE_ANON_KEY` = Supabase project ki values (anon/publishable key hi use karein)
 5. Deploy karein. Us ke baad har GitHub commit par Netlify khud auto deploy kar dega.
 
 > [!WARNING]
-> Admin passcode kabhi code ya README mein na likhein, sirf Netlify environment variable mein rakhein.
+> Admin login Supabase Auth se hota hai. Service role key kabhi code, README ya Netlify frontend env mein na rakhein.
 
 ---
 
@@ -182,12 +182,12 @@ Naya deploy ya dobara setup karna ho to:
 
 ---
 
-## Phase 2: Supabase
+## Supabase Guest Orders
 
-1. supabase.com par project banayein
-2. SQL Editor mein `supabase/schema.sql` run karein
-3. Netlify env mein `NEXT_PUBLIC_SUPABASE_URL` aur `NEXT_PUBLIC_SUPABASE_ANON_KEY` add karein
-4. Phir orders, prices aur admin database se connect kiye jayenge
+1. Supabase project mein SQL Editor se pehle `supabase/schema.sql`, phir `supabase/guest-order.sql` run karein
+2. Authentication mein admin user banayein aur `profiles` mein us ki role `admin` karein
+3. Netlify env mein `NEXT_PUBLIC_SUPABASE_URL` aur `NEXT_PUBLIC_SUPABASE_ANON_KEY` add karein (sirf anon/publishable key)
+4. Customer bina login order karta hai, order database mein save hota hai aur admin login se `/admin` mein nazar aata hai. Database na mile to checkout WhatsApp fallback par chala jata hai, order zaya nahi hota
 5. Online payment gateway select honay par checkout mein activate hoga, tab tak COD fully working hai
 
 ---

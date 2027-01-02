@@ -8,6 +8,7 @@ import { getOrders, type Order } from "@/lib/store";
 function Confirmation() {
   const params = useSearchParams();
   const id = params.get("id") || "";
+  const savedInDb = params.get("saved") === "1";
   const [order, setOrder] = useState<Order | null>(null);
   useEffect(() => { setOrder(getOrders().find((o) => o.id === id) || null); }, [id]);
 
@@ -35,8 +36,10 @@ function Confirmation() {
         <p className="text-5xl" style={{ color: "#d5a735" }} aria-hidden>✓</p>
         <h1 className="text-4xl font-extrabold mt-2">Shukriya, order mil gaya!</h1>
         <p className="mt-3" style={{ color: "#55503f" }}>
-          Aap ka Order ID hai <strong style={{ color: "#101010" }}>{order.id}</strong>. Aakhri step: neeche wala button dabaa kar
-          ye order WhatsApp par bhej dein taake hum delivery charges ke saath foran confirm kar sakain.
+          Aap ka Order ID hai <strong style={{ color: "#101010" }}>{order.id}</strong>.
+          {savedInDb
+            ? " Aap ka order hamaray system mein save ho gaya hai. Delivery charges confirm karne ke liye neeche wala button dabaa kar WhatsApp par bhi bhej dein."
+            : " Aakhri step: neeche wala button dabaa kar ye order WhatsApp par bhej dein taake hum delivery charges ke saath foran confirm kar sakain."}
         </p>
         <a href={waLink(msg)} target="_blank" rel="noreferrer" className="btn btn-wa mt-6">WhatsApp par Order Confirm Karein</a>
       </div>
